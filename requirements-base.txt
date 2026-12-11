@@ -1,0 +1,20 @@
+# Core runtime — batch, gateway, RAG (TF-IDF), data processing (Python 3.11)
+# Pinned to match conda env `solar` and Docker API image (requirements-docker.txt).
+
+pandas==2.3.3
+numpy==1.26.4
+openpyxl==3.1.5
+pydantic==2.12.3
+python-dotenv==1.0.0
+PyYAML==6.0.3
+rapidfuzz==3.14.5
+rank-bm25==0.2.2
+scikit-learn==1.3.2
+
+openai==2.9.0
+fastapi==0.136.1
+uvicorn==0.46.0
+httpx==0.28.1
+
+# Climate ETL / archive scripts (intake-esm stack)
+intake-esm==2025.7.9

@@ -1,5 +1,8 @@
-pandas>=1.5.0
-numpy>=1.21.0
-matplotlib>=3.5.0
-openai>=1.0.0
-cartopy>=0.21.0
+# Forecast runtime. Optional maps and the Streamlit viewer: requirements-viz-dashboard.txt
+# API services: pip install -e ".[services]"
+
+-r requirements-base.txt
+openai==2.9.0
+fastapi==0.136.1
+uvicorn==0.46.0
+httpx==0.28.1

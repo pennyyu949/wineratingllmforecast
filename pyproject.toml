@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "wineclimate"
+version = "0.1.0"
+description = "Four-stage LLM forecast of wine ratings under SSP climate scenarios"
+readme = "README.md"
+requires-python = ">=3.10,<3.12"
+# Pin set shared with requirements-base.txt / environment.yml / Dockerfile.
+dependencies = [
+    "pandas==2.3.3",
+    "numpy==1.26.4",
+    "openpyxl==3.1.5",
+    "pydantic==2.12.3",
+    "python-dotenv==1.0.0",
+    "PyYAML==6.0.3",
+    "rank-bm25==0.2.2",
+    "scikit-learn==1.3.2",
+    "rapidfuzz==3.14.5",
+]
+
+[project.optional-dependencies]
+dashboard = ["matplotlib==3.10.9", "cartopy==0.25.0", "streamlit==1.57.0", "plotly==5.18.0"]
+llm = ["openai==2.9.0"]
+services = ["fastapi==0.136.1", "uvicorn==0.46.0", "httpx==0.28.1"]
+dev = ["pytest==9.0.2"]
+literature = ["scholarly==1.7.11", "PyYAML==6.0.3"]
+winemag-scrape = ["playwright==1.55.0", "beautifulsoup4>=4.12"]
+neural-rag = ["sentence-transformers==5.5.0"]
+climate-etl = ["intake-esm==2025.7.9"]
+
+[tool.setuptools.package-dir]
+structurer = "src/structurer"
+retriever = "src/retriever"
+meteorologist = "src/meteorologist"
+quality_check = "src/quality_check"
+
+[tool.setuptools.packages.find]
+where = [".", "src"]
+include = [
+    "structurer*",
+    "retriever*",
+    "meteorologist*",
+    "quality_check*",
+    "wineclimate*",
+    "models*",
+    "data*",
+    "services*",
+    "utils*",
+]
+
+[project.scripts]
+wineclimate-predict = "wineclimate.cli.predict:main"
+wineclimate-batch = "wineclimate.cli.batch:main"

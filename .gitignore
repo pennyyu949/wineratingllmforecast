@@ -37,6 +37,8 @@ conda-meta/
 
 # Environment variables and secrets
 .env
+.env.*
+!.env.example
 .env.local
 setup_env.sh
 *.key
@@ -48,6 +50,7 @@ llm_results_log/
 
 # Results and outputs
 results/
+outputs/
 llm_demonstration/
 *.png
 *.jpg
@@ -58,6 +61,23 @@ rating_change_map_*.png
 # Data files - do not upload datasets to GitHub
 datasets/
 *.csv
+*.xlsx
+*.xls
+*.nc
+*.parquet
+legacy/
+
+# Local result write-ups and numerical tables
+results.md
+variety_result.md
+validation.md
+validation_blind.md
+validation_blind_2425.md
+docs/reports/
+docs/tables/
+
+# Legacy regional prototype kept only in the working tree
+/experiments/
 
 # Jupyter Notebook
 .ipynb_checkpoints
@@ -76,3 +96,7 @@ dmypy.json
 # OS
 Thumbs.db
 .DS_Store
+
+# Local ETL / download artifacts
+.climate_download_mpi.sh.status
+winemag/build_summary.json

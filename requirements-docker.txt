@@ -1,0 +1,3 @@
+# Docker Compose (gateway / structurer / meteorologist / visualizer) — no dashboard or map stack.
+
+-r requirements-base.txt

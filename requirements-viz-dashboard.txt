@@ -1,0 +1,6 @@
+# Maps, figures, Streamlit dashboard (not installed in Docker API image)
+
+matplotlib==3.10.9
+cartopy==0.25.0
+plotly==5.18.0
+streamlit==1.57.0

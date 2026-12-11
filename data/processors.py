@@ -358,10 +358,14 @@ def format_climate_summary(climate: Dict, year: Optional[int] = None,
         temp_str = f"{temp:.2f}°C" if not np.isnan(temp) else 'N/A'
         lines.append(f"    {month_name}: {temp_str}")
     
-    # Precipitation
-    precs = [climate['precipitation'].get(m, np.nan) for m in growing_months]
-    # Convert from kg m-2 s-1 to mm (approximate: multiply by 86400 * 30 for monthly)
-    precs_mm = [p * 86400 * 30 if not np.isnan(p) else np.nan for p in precs]
+    from wineclimate.data.world.climate_units import monthly_precip_mm
+
+    yr = int(year) if year is not None else 2000
+    precs = [climate["precipitation"].get(m, np.nan) for m in growing_months]
+    precs_mm = [
+        monthly_precip_mm(p, yr, m) if not np.isnan(p) else np.nan
+        for m, p in zip(growing_months, precs)
+    ]
     total_prec = np.nansum(precs_mm)
     lines.append(f"  Growing Season Total Precipitation: {total_prec:.2f} mm")
     lines.append(f"  Monthly Precipitation:")
@@ -393,7 +397,7 @@ def format_climate_summary(climate: Dict, year: Optional[int] = None,
     # Humidity
     humidity = [climate['humidity'].get(m, np.nan) for m in growing_months]
     avg_humidity = np.nanmean(humidity)
-    lines.append(f"  Growing Season Avg Humidity: {avg_humidity:.2f} kg/kg")
+    lines.append(f"  Growing Season Avg Specific Humidity (huss): {avg_humidity:.6f} kg/kg")
     lines.append(f"  Monthly Humidity:")
     for month, hum in zip(growing_months, humidity):
         month_name = month_names[month - 1]
