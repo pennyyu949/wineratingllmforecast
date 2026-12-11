@@ -1,6 +1,0 @@
-# Optional: neural RAG embeddings (pulls PyTorch). Default index uses TF-IDF only.
-#   pip install -r requirements-neural.txt
-#   RAG_EMBED_KIND=sentence_transformers python scripts/build_rag_index.py --rebuild
-
--r requirements.txt
-sentence-transformers==5.5.0

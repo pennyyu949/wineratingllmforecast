@@ -1,6 +1,0 @@
-# Dev / ingest / holdout scrape (install after requirements.txt)
-
--r requirements.txt
-pytest==9.0.2
-playwright==1.55.0
-scholarly==1.7.11

@@ -40,42 +40,19 @@ Python 3.10 or 3.11.
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-pip install -e ".[llm,dev]"
 ```
 
 Set `OPENAI_API_KEY` in the environment, or in a local `.env`.
 
-`requirements.txt` is the forecast runtime (data handling, retrieval, OpenAI client, API service). Optional extras in `pyproject.toml`:
-
-| Extra | Use |
-|---|---|
-| `llm` | OpenAI-compatible client |
-| `services` | FastAPI apps under `services/` |
-| `dev` | pytest |
-| `dashboard` | maps and the local Streamlit viewer |
-| `neural-rag` | sentence-transformer embeddings (default retrieval is TF-IDF) |
-
 ## Run one forecast
 
-Climate and review tables are loaded from local paths (see `wineclimate/data/world/paths.py`).
-
 ```bash
-# In-process. Does not start the HTTP services.
 python -m wineclimate.cli.predict --local \
   --country US --province Oregon --variety "Pinot Noir" \
   --ssps ssp126 ssp245 ssp585
-
-# Library entry points
-python -c "import sys; sys.path[:0]=['src','.']; from structurer import run_structurer; print(run_structurer('US','Oregon','Pinot Noir'))"
 ```
 
-HTTP services, if you install the `services` extra:
-
-```bash
-docker compose up --build
-```
-
-The compose file reads `.env` from the working directory.
+Climate and review tables are read from local paths in `wineclimate/data/world/paths.py`.
 
 ## Data availability
 
@@ -102,13 +79,7 @@ src/meteorologist/     Stage 3 public API
 src/quality_check/     eligibility, schema, and reasoning checks
 wineclimate/           pipeline implementation
 models/                prompts, LLM client, output validation
-services/              optional HTTP wrappers
 config.py              scenario ids, rating scale, RAG settings
 data/README.md         sources, preprocessing, and access restrictions
-```
-
-## Tests
-
-```bash
-pytest tests/test_public_pipeline.py tests/test_meteorologist_reasoning.py -q
+requirements.txt       Python dependencies
 ```
