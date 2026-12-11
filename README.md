@@ -1,6 +1,6 @@
 # Wine rating LLM forecast
 
-Code for projecting expert wine ratings under three emission pathways (SSP1-2.6, SSP2-4.5, SSP5-8.5). The public package is the four-stage forecast pipeline. Climate tables, review tables, API keys, and generated figures are not in this repository.
+Code for projecting expert wine ratings under three emission pathways (SSP1-2.6, SSP2-4.5, SSP5-8.5). The public package is the four-stage forecast pipeline.
 
 ## Pipeline
 
@@ -43,7 +43,7 @@ pip install -r requirements.txt
 pip install -e ".[llm,dev]"
 ```
 
-Set `OPENAI_API_KEY` in the environment, or in a local `.env`. That file stays on this machine.
+Set `OPENAI_API_KEY` in the environment, or in a local `.env`.
 
 `requirements.txt` is the forecast runtime (data handling, retrieval, OpenAI client, API service). Optional extras in `pyproject.toml`:
 
@@ -57,7 +57,7 @@ Set `OPENAI_API_KEY` in the environment, or in a local `.env`. That file stays o
 
 ## Run one forecast
 
-Climate and review tables are loaded from local paths (see `wineclimate/data/world/paths.py`). They are not distributed here.
+Climate and review tables are loaded from local paths (see `wineclimate/data/world/paths.py`).
 
 ```bash
 # In-process. Does not start the HTTP services.
@@ -75,16 +75,7 @@ HTTP services, if you install the `services` extra:
 docker compose up --build
 ```
 
-The compose file reads `.env` from the working directory. That file stays local.
-
-## What is not in this repository
-
-- `.env` and any API keys
-- Wine review tables, climate CSV/NetCDF extracts, and the RAG index
-- Forecast artifacts, figures, and numerical result tables
-- Browser scrapers for review websites
-
-Build a local climate table and a retrieval index before running a forecast. `RAG_EMBED_KIND=tfidf` avoids a PyTorch install.
+The compose file reads `.env` from the working directory.
 
 ## Data availability
 
@@ -121,5 +112,3 @@ data/README.md         sources, preprocessing, and access restrictions
 ```bash
 pytest tests/test_public_pipeline.py tests/test_meteorologist_reasoning.py -q
 ```
-
-Tests that read local climate tables or saved artifacts are expected to skip or fail on a fresh clone.
