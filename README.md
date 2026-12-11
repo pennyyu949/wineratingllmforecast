@@ -41,8 +41,9 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 pip install -e ".[llm,dev]"
-cp .env.example .env   # then set OPENAI_API_KEY locally
 ```
+
+Set `OPENAI_API_KEY` in the environment, or in a local `.env`. That file stays on this machine.
 
 `requirements.txt` is the forecast runtime (data handling, retrieval, OpenAI client, API service). Optional extras in `pyproject.toml`:
 
@@ -85,6 +86,22 @@ The compose file reads `.env` from the working directory. That file stays local.
 
 Build a local climate table and a retrieval index before running a forecast. `RAG_EMBED_KIND=tfidf` avoids a PyTorch install.
 
+## Data availability
+
+Historical wine ratings were obtained from the publicly available Wine Enthusiast dataset:
+
+<https://www.kaggle.com/datasets/christopheiv/winemagdata130k>
+
+Climate data were obtained from the NASA Earth Exchange Global Daily Downscaled Projections (NEX-GDDP-CMIP6) archive using the ACCESS-CM2 model:
+
+<https://nex-gddp-cmip6.s3.us-west-2.amazonaws.com/index.html#NEX-GDDP-CMIP6/ACCESS-CM2/>
+
+Additional expert ratings for the 2024–2025 vintages were collected from publicly accessible Wine Enthusiast review pages:
+
+<https://www.wineenthusiast.com/>
+
+Further information on data acquisition, preprocessing and access restrictions is provided in [`data/README.md`](data/README.md).
+
 ## Layout
 
 ```text
@@ -96,7 +113,7 @@ wineclimate/           pipeline implementation
 models/                prompts, LLM client, output validation
 services/              optional HTTP wrappers
 config.py              scenario ids, rating scale, RAG settings
-.env.example           variable names only
+data/README.md         sources, preprocessing, and access restrictions
 ```
 
 ## Tests
